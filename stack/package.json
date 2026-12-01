@@ -7,12 +7,12 @@
     "@modelcontextprotocol/server-filesystem": "2026.8.31",
     "@modelcontextprotocol/server-memory": "2026.8.31",
     "@modelcontextprotocol/server-sequential-thinking": "2026.8.31",
-    "@upstash/context7-mcp": "4.1.1",
+    "@upstash/context7-mcp": "4.7.3",
     "ecc-agentshield": "1.6.0",
-    "firecrawl-mcp": "3.27.3",
+    "firecrawl-mcp": "3.41.0",
     "mcp-fetch-server": "1.1.2",
-    "opencode-ai": "1.18.34",
-    "skills": "1.7.0",
+    "opencode-ai": "1.19.6",
+    "skills": "1.9.0",
     "tavily-mcp": "0.2.22"
   }
 }
