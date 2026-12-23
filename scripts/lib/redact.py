@@ -21,7 +21,11 @@ PREFIXES = [
     ("openrouter", r"sk-or-v1-[A-Za-z0-9]{16,}"),
     ("openai-project", r"sk-proj-[A-Za-z0-9_\-]{16,}"),
     ("sk-generica", r"sk-[A-Za-z0-9_\-]{20,}"),
-    ("github", r"gh[pousr]_[A-Za-z0-9]{20,}"),
+    # ghs_ "stateless" (2026): ghs_ + un JWT (~520 caratteri, segmenti separati da
+    # punti). La vecchia regex si fermava al primo punto e lasciava in chiaro
+    # payload e firma. Il punto conta solo se seguito da altri caratteri del token,
+    # cosi' un punto a fine frase resta fuori.
+    ("github", r"gh[pousr]_[A-Za-z0-9_\-]{20,}(?:\.[A-Za-z0-9_\-]+)*"),
     ("github-pat", r"github_pat_[A-Za-z0-9_]{20,}"),
     ("google", r"AIza[0-9A-Za-z_\-]{30,}"),
     ("slack", r"xox[abprs]-[A-Za-z0-9\-]{10,}"),
