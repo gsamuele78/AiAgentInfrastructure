@@ -31,5 +31,6 @@ una decisione non si modifica, si crea un nuovo ADR che la **supersede**.
 | [0024](0024-mise-per-gli-strumenti-utente-misurato.md) | mise gestisce lo strato S3 (Node, opencode, tool Python), script come ripiego; scelto per misura | Accepted |
 | [0025](0025-pratiche-openhands-importate-con-misura.md) | Pratiche OpenHands importate (test a tier, mock LLM, sonde, corpus di rischio, lint), ognuna con la sua misura | Proposed |
 | [0026](0026-pin-bump-con-mise-per-i-pin-fuori-da-dependabot.md) | pin-bump: mise propone gli aggiornamenti dei pin di `versions.conf` che Dependabot non sa leggere | Proposed |
+| [0027](0027-serena-2-solo-con-interfaccia-tools.md) | Serena 2.x solo con l'interfaccia `tools`: si resta su 1.7.0 finché il salto non è verificato | Proposed |
 
 Template: `_template.md`. Regole in `CONTRIBUTING.md`.
