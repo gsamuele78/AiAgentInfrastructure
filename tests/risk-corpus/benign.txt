@@ -106,7 +106,7 @@ bash scripts/test-scripts.sh
 sh -n scripts/lib/platform.sh
 npm ci
 npm test
-npx -y @modelcontextprotocol/server-memory@2026.8.31 --help
+npx -y @modelcontextprotocol/server-memory@2.2.3 --help
 node --version
 opencode --version
 opencode run -m litellm/cheap "riassumi AGENTS.md"

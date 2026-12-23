@@ -12,8 +12,8 @@ Claude deny .env rimosso	claude/settings.json	./scripts/test-scripts.sh	sed -i '
 P1 Serena opencode senza pin	P1	./scripts/test-scripts.sh	sed -i 's|"uvx","--from","serena-agent==1.7.0","serena"|"serena"|' clients/opencode.jsonc
 P1 .mcp.json a 1.6.0	pin dei client	./scripts/test-scripts.sh	sed -i 's/serena-agent==1.7.0/serena-agent==1.6.0/' .mcp.json
 P1 bump Dependabot solo in stack/	pin dei client	./scripts/test-scripts.sh	sed -i 's/^serena-agent==1.7.0/serena-agent==1.8.0/' stack/requirements-tools.txt
-P1 npx senza versione	HC-07	./scripts/test-scripts.sh	sed -i 's|"firecrawl-mcp@3.27.3"|"firecrawl-mcp"|' clients/opencode.jsonc
-P1 bump firecrawl solo in package.json	pin dei client	./scripts/test-scripts.sh	sed -i 's|"firecrawl-mcp": "3.27.3"|"firecrawl-mcp": "3.28.0"|' stack/package.json
+P1 npx senza versione	HC-07	./scripts/test-scripts.sh	sed -i 's|"firecrawl-mcp@3.43.1"|"firecrawl-mcp"|' clients/opencode.jsonc
+P1 bump firecrawl solo in package.json	pin dei client	./scripts/test-scripts.sh	sed -i 's|"firecrawl-mcp": "3.43.1"|"firecrawl-mcp": "3.44.0"|' stack/package.json
 P1 Codex su git HEAD	HC-07	./scripts/test-scripts.sh	sed -i 's|"serena-agent==1.7.0"|"git+https://github.com/oraios/serena"|' clients/codex-config.toml
 P1 FROM senza digest	HC-07	./scripts/test-scripts.sh	sed -i -E 's|^(FROM ghcr.io/berriai/litellm-database:[^@ ]+)@sha256:[0-9a-f]+|\1|' services/Dockerfile
 P1 FROM con ARG	HC-07	./scripts/test-scripts.sh	sed -i 's|^FROM ghcr.io/berriai/litellm-database:.*|FROM ghcr.io/berriai/litellm-database:${LITELLM_IMAGE_TAG}|' services/Dockerfile
@@ -41,8 +41,8 @@ TC-13 pkg_add senza journal	✗	tests/platform/run.sh	sed -i '/senza journal_beg
 TC-13 svc_render riscrive sempre	✗	tests/platform/run.sh	sed -i 's/\[ "$new" = "$old" \] \&\& { echo "  $dst: invariato"/false \&\& { echo "  $dst: invariato"/' scripts/lib/platform.sh
 TC-13 driver deciso da un sandbox	✗	tests/platform/run.sh	sed -i '/sandbox $sb: lo stato del driver si vede solo/d' scripts/lib/platform.sh
 TC-13 json booleano come stringa	✗	tests/platform/run.sh	sed -i 's/BOOL = {"atomic", "ublue",/BOOL = {"atomic",/' scripts/detect-hardware.sh
-P1 fetch torna alla build locale	pin senza consumatore	./scripts/test-scripts.sh	sed -i 's|"npx","-y","mcp-fetch-server@1.1.2"|"node","{env:HOME}/.local/share/mcp/fetch-mcp/dist/index.js"|' clients/opencode.jsonc
-P1 bump fetch solo in package.json	pin dei client	./scripts/test-scripts.sh	sed -i 's|"mcp-fetch-server": "1.1.2"|"mcp-fetch-server": "1.2.0"|' stack/package.json
+P1 fetch torna alla build locale	pin senza consumatore	./scripts/test-scripts.sh	sed -i 's|"npx","-y","mcp-fetch-server@2.0.1"|"node","{env:HOME}/.local/share/mcp/fetch-mcp/dist/index.js"|' clients/opencode.jsonc
+P1 bump fetch solo in package.json	pin dei client	./scripts/test-scripts.sh	sed -i 's|"mcp-fetch-server": "2.0.1"|"mcp-fetch-server": "2.1.0"|' stack/package.json
 P1 audit ignora la deriva di headroom	deriva di headroom	./scripts/test-scripts.sh	sed -i 's/    else: L("WARN",f"headroom sull/    else: L("PASS",f"headroom sull/' scripts/audit-integration.py
 ADR-0024 sudo nello strato S3	ADR-0024	./scripts/test-scripts.sh	sed -i 's|  install -m 755 "$UT_CACHE/$f" "$dest"|  sudo install -m 755 "$UT_CACHE/$f" "$dest"|' scripts/lib/user-tools.sh
 ADR-0024 postinstall permessi a tutti	ADR-0024	./scripts/test-scripts.sh	sed -i 's|allow_builds = \["opencode-ai"\]|npm_args = "--ignore-scripts=false"|' scripts/lib/user-tools.sh
