@@ -14,7 +14,7 @@
 # v1.104.2 e' cio' a cui puntava `main-stable` il 2026-10-10: il pin congela lo
 # stato di oggi, il cooldown di 14 giorni vale per gli aggiornamenti successivi.
 # uv: stessa versione che usa il Dockerfile upstream di LiteLLM.
-FROM ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff AS uvbin
+FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uvbin
 
 # SICUREZZA (2026-12-23): gli advisory LiteLLM del 18/12 (GHSA-6g5v-v6mm-qqfv 9.9,
 # GHSA-pr9m-xfj5-j534 9.8 senza autenticazione, + altri tre) colpiscono tutto
