@@ -85,6 +85,12 @@ after=$(cd "$H" && find . -type f -exec sha256sum {} + | sort)
 out=$(HOME="$H" AIAGENT_STATE="$W/state2" "$REPO/scripts/audit-host.sh" --dry-run 2>&1)
 [ ! -e "$W/state2" ] && ok "--dry-run non scrive niente" || ko "--dry-run ha scritto $W/state2"
 
+# ghs_ stateless: token GitHub con un JWT dentro (punti). Niente deve restare in chiaro.
+H=$(printf 'h%.0s' $(seq 36)); PL=$(printf 'p%.0s' $(seq 400)); SG=$(printf 's%.0s' $(seq 86))
+red=$(printf 'GITHUB_TOKEN ghs_%s.%s.%s fine.\n' "$H" "$PL" "$SG" | python3 "$REPO/scripts/lib/redact.py" filter)
+grep -qE 'ppppp|sssss' <<<"$red" && ko "ghs_ stateless: payload o firma in chiaro" "$red" || ok "ghs_ stateless oscurato per intero (punti compresi)"
+grep -q 'fine\.$' <<<"$red" && ok "il punto a fine frase resta fuori dal token" || ko "punto finale mangiato" "$red"
+
 rm -rf "$W"
 echo "Esito: $P ✓  $F ✗"
 [ "$F" = 0 ]
