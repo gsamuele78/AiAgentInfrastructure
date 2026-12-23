@@ -55,7 +55,9 @@ services:
       options: { max-size: "20m", max-file: "3" }
 
   nginx:
-    image: nginx:1.31.6-alpine        # ramo stable (pari); 1.27 era mainline
+    # Ramo STABLE (minor pari: 1.30, 1.32...). Le minor dispari sono mainline:
+    # dependabot.yml le ignora, cosi' il bot non ci riporta su 1.31 (era successo con #12).
+    image: nginx:1.30.9-alpine
     container_name: biome-nginx
     restart: unless-stopped
     # NIENTE "ports:" qui: la porta 8443 è pubblicata dal servizio vllm, di cui

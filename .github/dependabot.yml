@@ -46,6 +46,11 @@ updates:
       # prova sul server BIOME, non si propone in automatico ogni settimana.
       - dependency-name: vllm/vllm-openai
         update-types: [version-update:semver-major, version-update:semver-minor]
+      # nginx: solo il ramo stable (minor pari). Le minor dispari sono mainline e
+      # il bot le proponeva come normali minor (1.30 -> 1.31 in #12). Quando esce
+      # una nuova stable pari, aggiungi qui la mainline dispari successiva.
+      - dependency-name: nginx
+        versions: ["1.31.x", "1.33.x"]
     groups:
       compose:
         patterns: ["*"]
