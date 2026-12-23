@@ -16,7 +16,13 @@
 # uv: stessa versione che usa il Dockerfile upstream di LiteLLM.
 FROM ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff AS uvbin
 
-FROM ghcr.io/berriai/litellm-database:v1.106.4@sha256:db36453d25e76c9eb689d7d51b8e5fa48843243d7a86ed1284cf574ce0107b3f
+# SICUREZZA (2026-12-23): gli advisory LiteLLM del 18/12 (GHSA-6g5v-v6mm-qqfv 9.9,
+# GHSA-pr9m-xfj5-j534 9.8 senza autenticazione, + altri tre) colpiscono tutto
+# sotto 1.108.33. Le release corrette piu' alte (1.112.9, 1.113.7, 1.114.1) non
+# sono su ghcr.io: si usa la LTS 1.108.34. Eccezione al cooldown di 14 giorni.
+# dependabot.yml ignora i rami ancora vulnerabili. Mai
+# general_settings.parse_request_body_like_route: false (riapre il 6g5v).
+FROM ghcr.io/berriai/litellm-database:v1.108.34@sha256:1babf845a5c6e16f6b969615b0eb713cdc2fb97cf3c52442f78af1094441f6e5
 
 # Extra di headroom-ai. Default: vuoto = solo il core.
 # Il callback importa litellm, httpx e moduli interni di headroom: il core basta.
