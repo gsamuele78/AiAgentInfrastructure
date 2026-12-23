@@ -107,13 +107,17 @@
   // una shell fuori dalle permission di opencode). Il primo avvio scarica il pacchetto.
   "mcp": {
     "serena": { "type": "local", "command": ["uvx","--from","serena-agent==1.7.0","serena","start-mcp-server","--project-from-cwd","--context","ide","--open-web-dashboard","False"], "enabled": true, "timeout": 60000 },
-    "mem":    { "type": "local", "command": ["npx","-y","@modelcontextprotocol/server-memory@2026.8.31"] },
-    "reason": { "type": "local", "command": ["npx","-y","@modelcontextprotocol/server-sequential-thinking@2026.8.31"] },
-    "fs":     { "type": "local", "command": ["npx","-y","@modelcontextprotocol/server-filesystem@2026.8.31","{env:HOME}/workspace"] },
-    "ctx7":   { "type": "local", "command": ["npx","-y","@upstash/context7-mcp@4.1.1"], "environment": { "CONTEXT7_API_KEY": "example-key" } },
-    "crawl":  { "type": "local", "command": ["npx","-y","firecrawl-mcp@3.27.3"], "environment": { "FIRECRAWL_API_KEY": "example-key" }, "enabled": true, "timeout": 60000 },
-    // build locale da git, fuori da Dependabot: componente non pinnato (stack/components.toml).
-    "fetch":  { "type": "local", "command": ["npx","-y","mcp-fetch-server@1.1.2"], "environment": {}, "enabled": true, "timeout": 60000 },
+    // mem: MEMORY_FILE_PATH esplicito. Senza, il grafo sta accanto al codice, dentro la
+    // cache di npx: ogni bump del pin (o un `npm cache clean`) lo perde in silenzio.
+    // La directory deve esistere (il server non la crea): ~/.local/share c'e' sempre.
+    "mem":    { "type": "local", "command": ["npx","-y","@modelcontextprotocol/server-memory@2.2.3"], "environment": { "MEMORY_FILE_PATH": "{env:HOME}/.local/share/mcp-memory.jsonl" } },
+    "reason": { "type": "local", "command": ["npx","-y","@modelcontextprotocol/server-sequential-thinking@2.2.1"] },
+    "fs":     { "type": "local", "command": ["npx","-y","@modelcontextprotocol/server-filesystem@2.4.3","{env:HOME}/workspace"] },
+    "ctx7":   { "type": "local", "command": ["npx","-y","@upstash/context7-mcp@4.9.13"], "environment": { "CONTEXT7_API_KEY": "example-key" } },
+    "crawl":  { "type": "local", "command": ["npx","-y","firecrawl-mcp@3.43.1"], "environment": { "FIRECRAWL_API_KEY": "example-key" }, "enabled": true, "timeout": 60000 },
+    // fetch: pacchetto npm pinnato come gli altri MCP. Dalla 2.0 i tool si chiamano
+    // fetch_text / fetch_transcript (erano fetch_txt / fetch_youtube_transcript).
+    "fetch":  { "type": "local", "command": ["npx","-y","mcp-fetch-server@2.0.1"], "environment": {}, "enabled": true, "timeout": 60000 },
     "tavily": { "type": "local", "command": ["npx","-y","tavily-mcp@0.2.22"], "environment": { "TAVILY_API_KEY": "example-key" }, "enabled": false }
   }
 }
