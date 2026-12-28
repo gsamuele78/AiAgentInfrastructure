@@ -22,7 +22,7 @@ FROM ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf56
 # sono su ghcr.io: si usa la LTS 1.108.34. Eccezione al cooldown di 14 giorni.
 # dependabot.yml ignora i rami ancora vulnerabili. Mai
 # general_settings.parse_request_body_like_route: false (riapre il 6g5v).
-FROM ghcr.io/berriai/litellm-database:v1.108.34@sha256:1babf845a5c6e16f6b969615b0eb713cdc2fb97cf3c52442f78af1094441f6e5
+FROM ghcr.io/berriai/litellm-database:1.108.35@sha256:7fe8fd8c8a43235e36f252fa5866ffa93d2474fdcd602a992b0468ef641ad063
 
 # Extra di headroom-ai. Default: vuoto = solo il core.
 # Il callback importa litellm, httpx e moduli interni di headroom: il core basta.
