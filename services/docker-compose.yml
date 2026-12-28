@@ -32,7 +32,7 @@ services:
       driver: local
       options: { max-size: "15m", max-file: "5" }
   db:
-    image: postgres:16.15-alpine
+    image: postgres:16.16-alpine
     container_name: litellm-db
     restart: unless-stopped
     environment:
@@ -63,7 +63,7 @@ services:
     profiles: ["biome"]
     # 3.20 e' fuori supporto da aprile 2026. Stunnel installato all'avvio viola
     # HC-06 (rilievo A19): resta da sistemare con un'immagine dedicata.
-    image: alpine:3.24.2
+    image: alpine:3.25.1
     container_name: biome-tls
     restart: unless-stopped
     command: sh -c "apk add --no-cache stunnel && exec stunnel /etc/stunnel/stunnel.conf"
